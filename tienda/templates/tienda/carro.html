@@ -1,0 +1,113 @@
+{% extends 'base.html' %}
+
+{% block title %}
+Mi Carro de Compras
+{% endblock %}
+
+{% block content %}
+<div class="container">
+    <div class="row">
+        <div class="col-12 mb-3">
+            <h2><i class="bi bi-cart-fill"></i> Mi Carro de Compras (RF-005)</h2>
+            <hr>
+        </div>
+
+        {% if items %}
+        <div class="col-lg-8">
+            <div class="card shadow-sm border-0">
+                <div class="card-body">
+                    <table class="table align-middle">
+                        <thead>
+                            <tr>
+                                <th scope="col" style="width: 15%;">Producto</th>
+                                <th scope="col" style="width: 45%;"></th>
+                                <th scope="col" style="width: 15%;">Precio</th>
+                                <th scope="col" style="width: 15%;">Cantidad</th>
+                                <th scope="col" style="width: 10%;">Acción</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for item in items %}
+                            <tr>
+                                <td>
+                                    {% if item.producto.imagen %}
+                                        <img src="{{ item.producto.imagen.url }}" alt="{{ item.producto.nombre }}" class="img-fluid rounded" style="width: 80px; height: 80px; object-fit: cover;">
+                                    {% else %}
+                                        <img src="https://via.placeholder.com/80x80.png?text=Sin+imagen" class="img-fluid rounded" alt="Sin imagen">
+                                    {% endif %}
+                                </td>
+                                <td>
+                                    <strong>{{ item.producto.nombre }}</strong>
+                                    <p class="text-muted small">{{ item.producto.descripcion|truncatewords:10 }}</p>
+                                </td>
+                                <td>${{ item.producto.precio|floatformat:0 }}</td>
+                                <td>{{ item.cantidad }}</td>
+                                <td>
+                                    <a href="{% url 'remover_del_carro' item.id %}" class="btn btn-outline-danger btn-sm">
+                                        <i class="bi bi-trash-fill"></i>
+                                    </a>
+                                </td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+            
+            <a href="{% url 'home' %}" class="btn btn-outline-dark mt-3">
+                <i class="bi bi-arrow-left-circle-fill"></i> Seguir Comprando
+            </a>
+        </div>
+
+        <div class="col-lg-4">
+            <div class="card shadow-sm border-0">
+                <div class="card-header bg-white py-3">
+                    <h5 class="mb-0">Resumen del Pedido</h5>
+                </div>
+                <div class="card-body">
+                    <ul class="list-group list-group-flush">
+                        <li class="list-group-item d-flex justify-content-between align-items-center border-0 px-0 pb-0">
+                            Subtotal
+                            <span>{{ carro.total_carro_formateado }}</span>
+                        </li>
+                        <li class="list-group-item d-flex justify-content-between align-items-center border-0 px-0">
+                            Despacho
+                            <span class="text-muted">Gratis (Promo)</span>
+                        </li>
+                    </ul>
+
+                    <hr>
+
+                    <ul class="list-group list-group-flush">
+                        <li class="list-group-item d-flex justify-content-between align-items-center border-0 px-0 mb-3">
+                            <div>
+                                <strong>Total</strong>
+                                <p class="mb-0">(IVA Incluido)</p>
+                            </div>
+                            <strong>{{ carro.total_carro_formateado }}</strong>
+                        </li>
+                    </ul>
+                    
+                    <a href="{% url 'checkout' %}" class="btn btn-primary btn-lg w-100">
+                        Ir al Pago (Simulado) <i class="bi bi-arrow-right-circle-fill"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+        
+        {% else %}
+        <div class="col-12">
+            <div class="alert alert-info">
+                <h4 class="alert-heading">Tu carro está vacío</h4>
+                <p>No tienes productos en tu carro de compras. ¡Visita nuestro catálogo para añadir algunos!</p>
+                <hr>
+                <a href="{% url 'home' %}" class="btn btn-outline-dark mb-0">
+                    <i class="bi bi-arrow-left-circle-fill"></i> Ir al Catálogo
+                </a>
+            </div>
+        </div>
+        {% endif %}
+
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,62 @@
+{% extends 'base.html' %}
+
+{% block title %}
+Mis Pedidos
+{% endblock %}
+
+{% block content %}
+<div class="container">
+    <div class="row">
+        <div class="col-12 mb-3">
+            <h2><i class="bi bi-box-seam-fill"></i> Mis Pedidos</h2>
+            <p class="text-muted">Aquí puedes ver el historial de todos los pedidos que has realizado.</p>
+            <hr>
+        </div>
+
+        <div class="col-md-10 col-lg-8 mx-auto">
+            {% for pedido in pedidos %}
+            <div class="card shadow-sm mb-4">
+                <div class="card-header bg-dark text-white d-flex justify-content-between align-items-center">
+                    <h5 class="mb-0">Pedido #{{ pedido.id }}</h5>
+                    <span class="badge 
+                        {% if pedido.estado == 'Entregado' %} bg-success
+                        {% elif pedido.estado == 'En Despacho' %} bg-info
+                        {% elif pedido.estado == 'Cancelado' %} bg-danger
+                        {% else %} bg-warning text-dark
+                        {% endif %}">
+                        {{ pedido.get_estado_display }}
+                    </span>
+                </div>
+                <div class="card-body">
+                    <ul class="list-group list-group-flush">
+                        <li class="list-group-item d-flex justify-content-between">
+                            <strong>Fecha de Pedido:</strong>
+                            <span>{{ pedido.fecha|date:"d/m/Y H:i" }}</span> </li>
+                        <li class="list-group-item d-flex justify-content-between">
+                            <strong>Dirección de Despacho:</strong>
+                            <span>{{ pedido.direccion_despacho }}</span>
+                        </li>
+                        <li class="list-group-item d-flex justify-content-between">
+                            <strong>Total Pagado:</strong>
+                            <strong class="text-success">{{ pedido.total_formateado }}</strong>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            {% empty %}
+            <div class="col-12">
+                <div class="alert alert-info">
+                    <h4 class="alert-heading">Aún no tienes pedidos</h4>
+                    <p>No has realizado ningún pedido. ¡Visita nuestro catálogo para empezar!</p>
+                    <hr>
+                    <a href="{% url 'home' %}" class="btn btn-outline-dark mb-0">
+                        <i class="bi bi-arrow-left-circle-fill"></i> Ir al Catálogo
+                    </a>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+
+    </div>
+</div>
+{% endblock %}

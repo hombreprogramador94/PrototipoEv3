@@ -1,0 +1,55 @@
+{% extends 'base.html' %}
+
+{% block title %}
+{{ categoria.nombre }}
+{% endblock %}
+
+{% block content %}
+    <div class="p-4 p-md-5 mb-4 rounded text-body-emphasis bg-body-secondary">
+        <div class="col-lg-8 px-0">
+            <h1 class="display-4 fst-italic">Categoría: {{ categoria.nombre }}</h1>
+            <a href="{% url 'home' %}" class="btn btn-outline-dark mt-2">
+                &larr; Volver a todas las categorías
+            </a>
+        </div>
+    </div>
+
+    <div class="row row-cols-1 row-cols-md-3 g-4 mt-2">
+        {% for producto in productos %}
+        <div class="col">
+            <div class="card h-100 shadow-sm">
+                
+                {% if producto.imagen %}
+                    <img src="{{ producto.imagen.url }}" class="card-img-top" alt="{{ producto.nombre }}" style="height: 250px; object-fit: cover;">
+                {% else %}
+                    <img src="https://via.placeholder.com/400x250.png?text={{ producto.nombre }}" class="card-img-top" alt="Sin imagen">
+                {% endif %}
+                
+                <div class="card-body">
+                    <h5 class="card-title">{{ producto.nombre }}</h5>
+                    <p class="card-text">{{ producto.descripcion|truncatewords:20 }}</p>
+                    <h4 class="text-success">${{ producto.precio|floatformat:0 }}</h4>
+                </div>
+                
+                <div class="card-footer bg-white border-top-0">
+                    <p class="text-muted"><small>Stock disponible: {{ producto.stock }}</small></p>
+                    {% if producto.stock > 0 %}
+                        <a href="{% url 'agregar_al_carro' producto.id %}" class="btn btn-primary w-100">
+                            <i class="bi bi-cart-plus-fill"></i> Añadir al Carro
+                        </a>
+                    {% else %}
+                        <a href="#" class="btn btn-secondary w-100 disabled">Agotado</a>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+        {% empty %}
+            <div class="col-12">
+                <div class="alert alert-info">
+                    No hay productos en esta categoría por el momento.
+                </div>
+            </div>
+        {% endfor %}
+    </div>
+
+{% endblock %}

@@ -1,0 +1,73 @@
+{% extends 'base.html' %}
+
+{% block title %}
+Checkout
+{% endblock %}
+
+{% block content %}
+<div class="container">
+    <div class="row">
+        <div class="col-12 mb-3">
+            <h2><i class="bi bi-credit-card-fill"></i> Checkout (Pago Simulado) (RF-006)</h2>
+            <hr>
+        </div>
+
+        <div class="col-lg-7">
+            <div class="card shadow-sm border-0">
+                <div class="card-body">
+                    <h4 class="mb-3">Dirección de Despacho (RF-007)</h4>
+                    <form method="POST">
+                        {% csrf_token %}
+                        <div class="mb-3">
+                            <label for="direccion" class="form-label">Dirección Completa:</label>
+                            <input type="text" id="direccion" name="direccion" placeholder="Ej: Av. Siempreviva 123, Comuna" required class="form-control form-control-lg">
+                        </div>
+                        <div class="mb-3">
+                            <label for="indicaciones" class="form-label">Indicaciones (Opcional):</label>
+                            <textarea id="indicaciones" name="indicaciones" class="form-control" rows="3" placeholder="Ej: Tocar el timbre, depto. 101"></textarea>
+                        </div>
+                        
+                        <hr class="my-4">
+                        <p class="text-muted"><strong>Nota:</strong> El pago es simulado. Al hacer clic, el pedido se generará como "Pagado".</p>
+                        
+                        <button type="submit" class="btn btn-primary btn-lg w-100">
+                            Confirmar Pedido y Pagar
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-lg-5">
+            <div class="card shadow-sm border-0">
+                <div class="card-header bg-white py-3">
+                    <h5 class="mb-0">Resumen de tu pedido</h5>
+                </div>
+                <div class="card-body">
+                    <ul class="list-group list-group-flush">
+                        {% for item in items %}
+                        <li class="list-group-item d-flex justify-content-between">
+                            <div>
+                                <h6 class="my-0">{{ item.producto.nombre }}</h6>
+                                <small class="text-muted">Cantidad: {{ item.cantidad }}</small>
+                            </div>
+                            <span class="text-muted">${{ item.subtotal_item|floatformat:0 }}</span>
+                        </li>
+                        {% empty %}
+                        <li class="list-group-item">No hay items</li>
+                        {% endfor %}
+                        
+                        <li class="list-group-item d-flex justify-content-between bg-light">
+                            <strong>Total (IVA Incluido)</strong>
+                            <strong class="text-success">${{ total|floatformat:0 }}</strong>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+             <a href="{% url 'ver_carro' %}" class="btn btn-outline-dark mt-3">
+                &larr; Volver al Carro
+            </a>
+        </div>
+    </div>
+</div>
+{% endblock %}

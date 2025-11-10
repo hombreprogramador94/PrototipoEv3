@@ -1,0 +1,23 @@
+# .gitignore
+# --------------------------------
+
+# Entorno Virtual
+venv/
+.env
+
+# Archivos de Base de Datos
+*.sqlite3
+db.sqlite3
+
+# Archivos de Python temporales
+__pycache__/
+*.py[cod]
+
+# Archivos de VS Code
+.vscode/
+
+# Archivos Media (User-generated)
+# (Para un proyecto real, ignoraríamos esto, 
+# pero para tu entrega, si quieres que el profe vea las fotos, 
+# puedes comentar la línea de abajo)
+media/
